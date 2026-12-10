@@ -3,177 +3,410 @@
   "type": "device",
   "name": "GME – PUN et prix zonaux",
   "description": {
-    "en": "Prix horaires italiens (PUN Index GME) pour les offres indexées",
-    "fr": "Intégration GME – PUN et prix zonaux pour Gladys Assistant.",
-    "de": "GME – PUN et prix zonaux-Integration für Gladys Assistant.",
-    "es": "Integración de GME – PUN et prix zonaux para Gladys Assistant."
+    "en": "Hourly Italian electricity prices (PUN and zones) from the GME",
+    "fr": "Prix horaires de l'électricité italienne (PUN et zones) du GME",
+    "de": "Stündliche italienische Strompreise (PUN und Zonen) vom GME",
+    "es": "Precios horarios de la electricidad italiana (PUN y zonas) del GME"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-gme-pun-et-prix-zonaux:1.0.0",
-  "gladys_version": ">=5.1.0",
+  "gladys_version": ">=5.3.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-gme-pun-et-prix-zonaux/main/cover.png",
   "categories": ["energy"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Reads the hourly day-ahead prices (PUN and market zones) published by the GME, the Italian energy market operator. No account needed.",
+        "fr": "Lit les prix horaires du marché J-1 (PUN et zones) publiés par le GME, l'opérateur du marché italien de l'énergie. Aucun compte requis.",
+        "de": "Liest die stündlichen Day-Ahead-Preise (PUN und Marktzonen) des GME, des italienischen Strommarktbetreibers. Kein Konto nötig.",
+        "es": "Lee los precios horarios del mercado diario (PUN y zonas) publicados por el GME, el operador del mercado energético italiano. Sin cuenta."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.mercatoelettrico.org/",
+          "label": {
+            "en": "GME website",
+            "fr": "Site du GME",
+            "de": "GME-Website",
+            "es": "Sitio del GME"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "zone",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Market zone",
+        "fr": "Zone de marché",
+        "de": "Marktzone",
+        "es": "Zona de mercado"
+      },
+      "description": {
+        "en": "Zone whose price feeds the \"Zone price\" sensor.",
+        "fr": "Zone dont le prix alimente le capteur « Prix de zone ».",
+        "de": "Zone, deren Preis den Sensor „Zonenpreis“ speist.",
+        "es": "Zona cuyo precio alimenta el sensor «Precio de zona»."
+      },
       "required": false,
-      "default": "celsius",
+      "default": "NORD",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "PUN",
+          "label": {
+            "en": "PUN only (no zone)",
+            "fr": "PUN seul (sans zone)",
+            "de": "Nur PUN (ohne Zone)",
+            "es": "Solo PUN (sin zona)"
+          }
+        },
+        {
+          "value": "NORD",
+          "label": {
+            "en": "North (NORD)",
+            "fr": "North (NORD)",
+            "de": "North (NORD)",
+            "es": "North (NORD)"
+          }
+        },
+        {
+          "value": "CNOR",
+          "label": {
+            "en": "Centre-North (CNOR)",
+            "fr": "Centre-North (CNOR)",
+            "de": "Centre-North (CNOR)",
+            "es": "Centre-North (CNOR)"
+          }
+        },
+        {
+          "value": "CSUD",
+          "label": {
+            "en": "Centre-South (CSUD)",
+            "fr": "Centre-South (CSUD)",
+            "de": "Centre-South (CSUD)",
+            "es": "Centre-South (CSUD)"
+          }
+        },
+        {
+          "value": "SUD",
+          "label": {
+            "en": "South (SUD)",
+            "fr": "South (SUD)",
+            "de": "South (SUD)",
+            "es": "South (SUD)"
+          }
+        },
+        {
+          "value": "CALA",
+          "label": {
+            "en": "Calabria (CALA)",
+            "fr": "Calabria (CALA)",
+            "de": "Calabria (CALA)",
+            "es": "Calabria (CALA)"
+          }
+        },
+        {
+          "value": "SICI",
+          "label": {
+            "en": "Sicily (SICI)",
+            "fr": "Sicily (SICI)",
+            "de": "Sicily (SICI)",
+            "es": "Sicily (SICI)"
+          }
+        },
+        {
+          "value": "SARD",
+          "label": {
+            "en": "Sardinia (SARD)",
+            "fr": "Sardinia (SARD)",
+            "de": "Sardinia (SARD)",
+            "es": "Sardinia (SARD)"
+          }
+        }
       ]
+    },
+    {
+      "key": "threshold",
+      "type": "number",
+      "label": {
+        "en": "Low price threshold (EUR/kWh)",
+        "fr": "Seuil de prix bas (EUR/kWh)",
+        "de": "Schwelle für niedrigen Preis (EUR/kWh)",
+        "es": "Umbral de precio bajo (EUR/kWh)"
+      },
+      "description": {
+        "en": "The \"PUN below threshold\" trigger fires under this price. 0 disables it.",
+        "fr": "Le déclencheur « PUN sous le seuil » part sous ce prix. 0 le désactive.",
+        "de": "Der Auslöser „PUN unter Schwelle“ feuert unter diesem Preis. 0 deaktiviert ihn.",
+        "es": "El disparador «PUN bajo el umbral» se activa por debajo de este precio. 0 lo desactiva."
+      },
+      "placeholder": {
+        "en": "e.g. 0.1",
+        "fr": "ex. 0.1",
+        "de": "z. B. 0.1",
+        "es": "p. ej. 0.1"
+      },
+      "required": false,
+      "default": 0.1,
+      "min": 0,
+      "max": 10
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often prices are refreshed, in seconds (one minute minimum).",
+        "fr": "Fréquence de rafraîchissement des prix, en secondes (une minute minimum).",
+        "de": "Wie oft die Preise aktualisiert werden, in Sekunden (mindestens eine Minute).",
+        "es": "Frecuencia de actualización de los precios, en segundos (mínimo un minuto)."
       },
       "required": false,
-      "default": 300,
+      "default": 900,
       "min": 60,
       "max": 3600
+    },
+    {
+      "key": "data_url",
+      "type": "string",
+      "label": {
+        "en": "Price source address",
+        "fr": "Adresse de la source des prix",
+        "de": "Adresse der Preisquelle",
+        "es": "Dirección de la fuente de precios"
+      },
+      "description": {
+        "en": "HTTPS address of the daily price file; {date} is replaced with YYYYMMDD. Change it only if the GME moves the file.",
+        "fr": "Adresse HTTPS du fichier de prix du jour ; {date} est remplacé par AAAAMMJJ. À changer seulement si le GME déplace le fichier.",
+        "de": "HTTPS-Adresse der Tagespreisdatei; {date} wird durch JJJJMMTT ersetzt. Nur ändern, wenn das GME die Datei verschiebt.",
+        "es": "Dirección HTTPS del archivo diario de precios; {date} se sustituye por AAAAMMDD. Cámbiela solo si el GME mueve el archivo."
+      },
+      "required": false,
+      "default": "https://www.mercatoelettrico.org/It/WebServerDataStore/MGP_Prezzi/{date}MGPPrezzi.xml"
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_source",
+      "label": {
+        "en": "Test the price source",
+        "fr": "Tester la source de prix",
+        "de": "Preisquelle testen",
+        "es": "Probar la fuente de precios"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "pun_below_threshold",
+      "label": {
+        "en": "PUN below threshold",
+        "fr": "PUN sous le seuil",
+        "de": "PUN unter Schwelle",
+        "es": "PUN bajo el umbral"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "The current PUN just went below the low price threshold of the configuration.",
+        "fr": "Le PUN actuel vient de passer sous le seuil de prix bas de la configuration.",
+        "de": "Der aktuelle PUN ist soeben unter die konfigurierte Schwelle gefallen.",
+        "es": "El PUN actual acaba de bajar del umbral de precio bajo configurado."
       },
       "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
+          "key": "period",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "Period",
+            "fr": "Période",
+            "de": "Zeitraum",
+            "es": "Periodo"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "night",
+              "label": {
+                "en": "Night (23:00-07:00)",
+                "fr": "Nuit (23 h-7 h)",
+                "de": "Nacht (23-7 Uhr)",
+                "es": "Noche (23-7 h)"
+              }
+            },
+            {
+              "value": "day",
+              "label": {
+                "en": "Day (07:00-23:00)",
+                "fr": "Jour (7 h-23 h)",
+                "de": "Tag (7-23 Uhr)",
+                "es": "Día (7-23 h)"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "period",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Period",
+            "fr": "Période",
+            "de": "Zeitraum",
+            "es": "Periodo"
+          }
+        },
+        {
+          "key": "price",
+          "type": "number",
+          "label": {
+            "en": "PUN (EUR/kWh)",
+            "fr": "PUN (EUR/kWh)",
+            "de": "PUN (EUR/kWh)",
+            "es": "PUN (EUR/kWh)"
+          }
+        },
+        {
+          "key": "hour",
+          "type": "number",
+          "label": {
+            "en": "Hour (0-23)",
+            "fr": "Heure (0-23)",
+            "de": "Stunde (0-23)",
+            "es": "Hora (0-23)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "tomorrow_prices_published",
+      "label": {
+        "en": "Tomorrow prices published",
+        "fr": "Prix de demain publiés",
+        "de": "Preise für morgen veröffentlicht",
+        "es": "Precios de mañana publicados"
+      },
+      "description": {
+        "en": "The GME just published tomorrow's hourly prices.",
+        "fr": "Le GME vient de publier les prix horaires de demain.",
+        "de": "Das GME hat soeben die Stundenpreise für morgen veröffentlicht.",
+        "es": "El GME acaba de publicar los precios horarios de mañana."
+      },
+      "variables": [
+        {
+          "key": "min_price",
+          "type": "number",
+          "label": {
+            "en": "Lowest PUN (EUR/kWh)",
+            "fr": "PUN minimum (EUR/kWh)",
+            "de": "Niedrigster PUN (EUR/kWh)",
+            "es": "PUN mínimo (EUR/kWh)"
+          }
+        },
+        {
+          "key": "max_price",
+          "type": "number",
+          "label": {
+            "en": "Highest PUN (EUR/kWh)",
+            "fr": "PUN maximum (EUR/kWh)",
+            "de": "Höchster PUN (EUR/kWh)",
+            "es": "PUN máximo (EUR/kWh)"
+          }
+        },
+        {
+          "key": "average_price",
+          "type": "number",
+          "label": {
+            "en": "Average PUN (EUR/kWh)",
+            "fr": "PUN moyen (EUR/kWh)",
+            "de": "Mittlerer PUN (EUR/kWh)",
+            "es": "PUN medio (EUR/kWh)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_prices",
+      "label": {
+        "en": "Refresh and read the price",
+        "fr": "Actualiser et lire le prix",
+        "de": "Preis aktualisieren und lesen",
+        "es": "Actualizar y leer el precio"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
+      "description": {
+        "en": "Fetches the latest GME prices and returns the current PUN and zone price.",
+        "fr": "Récupère les derniers prix du GME et renvoie le PUN et le prix de zone actuels.",
+        "de": "Ruft die neuesten GME-Preise ab und liefert den aktuellen PUN und Zonenpreis.",
+        "es": "Obtiene los últimos precios del GME y devuelve el PUN y el precio de zona actuales."
+      },
+      "timeout_seconds": 30,
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "pun_price",
+          "type": "number",
+          "label": {
+            "en": "PUN (EUR/kWh)",
+            "fr": "PUN (EUR/kWh)",
+            "de": "PUN (EUR/kWh)",
+            "es": "PUN (EUR/kWh)"
+          }
+        },
+        {
+          "key": "zone_price",
+          "type": "number",
+          "label": {
+            "en": "Zone price (EUR/kWh)",
+            "fr": "Prix de zone (EUR/kWh)",
+            "de": "Zonenpreis (EUR/kWh)",
+            "es": "Precio de zona (EUR/kWh)"
+          }
+        },
+        {
+          "key": "hour",
+          "type": "number",
+          "label": {
+            "en": "Hour (0-23)",
+            "fr": "Heure (0-23)",
+            "de": "Stunde (0-23)",
+            "es": "Hora (0-23)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "pun_prices",
+      "label": {
+        "en": "PUN prices",
+        "fr": "Prix PUN",
+        "de": "PUN-Preise",
+        "es": "Precios PUN"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live PUN and zone price, today's curve, cheapest and priciest hours.",
+        "fr": "PUN et prix de zone en direct, courbe du jour, heures les moins et plus chères.",
+        "de": "PUN und Zonenpreis live, Tageskurve, günstigste und teuerste Stunde.",
+        "es": "PUN y precio de zona en vivo, curva del día, horas más baratas y más caras."
+      },
+      "icon": "zap",
+      "action_timeout_seconds": 30
     }
-  ]
+  ],
+  "countries": ["IT"]
 }
