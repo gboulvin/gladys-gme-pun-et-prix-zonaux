@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the GME – PUN et prix zonaux integration, created from the Gladys JavaScript template.
+- First version of the GME – PUN et prix zonaux integration (cloud, Italy): the **GME – PUN** device with four EUR/kWh sensors (current PUN, zone price, daily average, next hour), read from the GME day-ahead market (MGP) prices.
+- Scene triggers "PUN below threshold" (night/day filter) and "Tomorrow prices published", scene action "Refresh and read the price", and the "PUN prices" dashboard widget.
+- Configuration: market zone, low price threshold, refresh interval and price source address, with a "Test the price source" button.
+- Manifest, messages, widget and documentation in English, French, German and Spanish.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: already at the latest version (0.16.1).
+
+### Removed
+
+- The template's demo devices, weather example, demo scene entries and widget.
 
 [Unreleased]: https://github.com/gboulvin/gladys-gme-pun-et-prix-zonaux/commits/main
