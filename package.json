@@ -1,6 +1,6 @@
 {
   "name": "gladys-gme-pun-et-prix-zonaux",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "private": true,
   "description": "Gladys Assistant integration: hourly Italian electricity prices (PUN and zones) from the GME.",
   "type": "module",
